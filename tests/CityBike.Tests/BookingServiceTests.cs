@@ -81,4 +81,24 @@ public class BookingServiceTests
 
         Assert.Equal(BookingResult.UnlockFailed, result);
     }
+
+    // Steg 5
+    // B5 blev rött. Med <= räknas 10 procent som för lite batteri. B5 testar exakt
+    // 10 procent, så bara det testet märkte ändringen.
+
+    // Kontrollfrågor
+    //
+    // 1. Vilka rader i ditt första test styr vad ett beroende svarar, och vilken rad
+    // kontrollerar att något anropades?
+    // Svar: De två raderna med Setup styr vad beroendena svarar. Raden med Verify
+    // kontrollerar att Unlock anropades en gång.
+    //
+    // 2. Varför verifierar du att Unlock aldrig anropades i B2 till B4, och inte bara
+    // att resultatet blev rätt?
+    // Svar: Resultatet kan vara rätt fast koden ändå låser upp en cykel. Det vore ett
+    // allvarligt fel, och det syns bara med Verify.
+    //
+    // 3. Skulle du mocka PriceCalculator i ett test av en klass som använder den? Motivera.
+    // Svar: Nej. PriceCalculator är en enkel klass utan beroenden, den är snabb och ger
+    // alltid samma svar. Man mockar bara beroenden som databasen eller styrenheten.
 }
